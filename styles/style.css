@@ -1,16 +1,244 @@
-/* Здесь вы напишете основную часть стилей страницы.
-
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
-
-*/
-
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  font-family: var(--main-font);
+  font-size: 18px;
+  font-variation-settings: "wght" var(--text-weight);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: var(--background-gradient);
+  background-attachment: fixed;
+  background-size: cover;
+  padding-block: 100px;
+}
+.content-width {
+  inline-size: var(--content-width);
+  margin-inline: auto;
+}
+.header {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding-block: clamp(120px, 117.535px + 0.6573vw, 127px);
+  line-height: 1;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  font-family: var(--accent-font);
+  text-transform: uppercase;
+  margin-block-end: 100px;
+}
+.header__logo {
+  font-size: min(clamp(49px, 43.4px + 1.5vw, 65px), calc((100vw - 4px) / 7));
+}
+.header__title {
+  font-size: clamp(14px, 10.8px + 0.85vw, 23px);
+  font-weight: 400;
+}
+.cards {
+  display: grid;
+  gap: 50px;
+}
+.card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+}
+.card__title {
+  padding: 4px 10px;
+  line-height: 22px;
+  font-size: 18px;
+  font-variation-settings: "wght" var(--title-weight);
+}
+.card__image-wrap {
+  position: relative;
+  border-block: 2px solid var(--ink);
+  overflow: hidden;
+}
+.card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+}
+.card__label {
+  position: absolute;
+  inset-block-start: 25px;
+  inset-inline-end: 25px;
+  font: 14px var(--accent-font);
+  opacity: 0.5;
+  mix-blend-mode: hard-light;
+  text-shadow:
+    -1px 0 var(--label-stroke),
+    1px 0 var(--label-stroke),
+    0 -1px var(--label-stroke),
+    0 1px var(--label-stroke);
+}
+@supports ((-webkit-text-stroke: 1px white) or (text-stroke: 1px white)) {
+  .card__label {
+    -webkit-text-stroke: 1px var(--label-stroke);
+    text-stroke: 1px var(--label-stroke);
+    text-shadow: none;
+  }
+}
+.card__body {
+  display: grid;
+  gap: 25px;
+  padding: 25px;
+  line-height: 1.1667;
+}
+.card__actions {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 6px;
+}
+.button {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  font: 14px var(--accent-font);
+  transition: box-shadow 0.3s ease;
+}
+.button:focus {
+  outline: none;
+  box-shadow: 2px 2px var(--ink);
+}
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease-in-out;
+}
+.button:hover::before {
+  transform: translateX(0);
+}
+.button__text,
+.button__icon {
+  position: relative;
+  z-index: 1;
+  color: var(--button-text);
+  mix-blend-mode: difference;
+}
+.card__like-button {
+  inline-size: 130px;
+  min-block-size: 38px;
+}
+.card__icon-button {
+  inline-size: 39px;
+  block-size: 38px;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+.like-icon {
+  display: block;
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: center;
+}
+.card__icon-button:focus {
+  outline: none;
+}
+.card__icon-button:focus-visible {
+  border-color: var(--ink);
+}
+.save-button {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 18px;
+  min-block-size: 55px;
+}
+.button__icon {
+  inline-size: 21px;
+  block-size: 21px;
+  fill: currentColor;
+}
+.dialog {
+  display: none;
+  color: var(--ink);
+  background: var(--paper);
+  max-inline-size: min(353px, calc(100% - 32px));
+  padding: 28px;
+  border: 2px solid var(--ink);
+  font: 14px/1.5 var(--accent-font);
+  text-transform: uppercase;
+}
+.dialog[open] {
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr);
+  align-items: center;
+  gap: 30px 20px;
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+.dialog__icon {
+  inline-size: 39px;
+  block-size: 39px;
+}
+.dialog__button {
+  grid-column: 1 / -1;
+}
+.filter-original {
+  filter: none;
+}
+.filter-muted {
+  filter: grayscale(0.68) contrast(0.9) brightness(1.04);
+}
+.filter-bright {
+  filter: saturate(4);
+}
+.filter-shift {
+  filter: hue-rotate(30deg);
+}
+.filter-invert {
+  filter: invert(0.8);
+}
+.filter-sepia {
+  filter: sepia(0.9);
+}
+.filter-blur {
+  filter: blur(clamp(10px, 2.857vw, 20px));
+}
+.filter-retro {
+  filter: hue-rotate(90deg) contrast(0.38) saturate(1.8);
+}
+@media (width <= 375px) {
+  .save-button {
+    flex-direction: column;
+  }
+  .button__icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+  .dialog {
+    max-inline-size: min(341px, calc(100% - 32px));
+    padding-inline: clamp(22px, 10.1333vw, 38px);
+  }
+}
+.dialog__confirm {
+  inline-size: 100%;
+  padding: 10px;
+  text-transform: uppercase;
+}
+
+@media (width >= 704px) {
+  .header {
+    border: 0;
+    outline: 2px solid var(--ink);
+    padding-block: clamp(120px, 117.535px + 0.8656vw, 130px);
+    margin-block-end: 98px;
+  }
 }
